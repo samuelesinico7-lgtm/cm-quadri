@@ -1,0 +1,23 @@
+---
+import { articoli } from '../data/prodotti.mjs';
+import Marchio from './Marchio.astro';
+const campi = [['b', 'Larghezza', 200, 1700, 800], ['h', 'Altezza', 250, 2000, 1400], ['p', 'Profondità', 130, 1000, 350]];
+---
+<div class="misura" data-misura>
+  <svg class="tavola" viewBox="-1250 -2330 3350 2620" role="img" aria-label="Armadio in scala accanto a una figura alta 175 centimetri">
+    <line class="terra" x1="-1250" x2="2100" y1="0" y2="0" />
+    <svg x="-1130" y="-795" width="1020" height="795" viewBox="0 0 362 282" class="fabbro"><slot name="fabbro"><Marchio /></slot></svg>
+    <g data-corpo><path class="tetto" data-tetto /><path class="fianco" data-fianco /><rect class="fronte" data-fronte /><rect class="vetro" data-vetro /><line class="anta" data-anta /><rect class="serr" data-serr /></g>
+    <g class="quote"><path data-qb /><path data-qh /><path data-qp /><text data-tb text-anchor="middle"></text><text data-th text-anchor="end"></text><text data-tp></text></g>
+  </svg>
+  <form class="campi" onsubmit="return false">
+    <fieldset><legend class="nv">Dimensioni minime in millimetri</legend>
+      {campi.map(([k, n, a, z, v]) => <div class="campo"><label for={`m-${k}`}>{n}</label><output for={`m-${k}`} data-o={k}>{v} mm</output><input id={`m-${k}`} name={k} type="range" min={a} max={z} step="10" value={v} /></div>)}
+    </fieldset>
+    <fieldset class="scelta"><legend class="nv">Materiale</legend>
+      {[['acciaio', 'Acciaio'], ['poli', 'Poliestere'], ['rack', 'Rack 19″']].map(([v, n], i) => <label><input type="radio" name="fam" value={v} checked={i === 0} /><span>{n}</span></label>)}
+    </fieldset>
+    <div class="esito" data-esito aria-live="polite"></div>
+  </form>
+  <script type="application/json" data-articoli set:html={JSON.stringify(articoli)} />
+</div>

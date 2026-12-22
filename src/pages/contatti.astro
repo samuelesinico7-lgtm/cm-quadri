@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import { ANTEPRIMA } from '../lib';
+---
+<Base titolo="Contatti e preventivi | C.M. Quadri" descr="C.M. S.r.l., Via Italia 63, Collegno (TO). Telefono 011 739 5693, commerciale@cmquadri.com.">
+  <section class="apre"><h1>Contatti</h1><div class="due" style="gap:.5rem 2.5rem;font-size:clamp(1.2rem,2.4vw,1.75rem);font-weight:650"><a href="tel:+390117395693">011 739 5693</a><a href="mailto:commerciale@cmquadri.com">commerciale@cmquadri.com</a></div></section>
+  <section class="sez colonne">
+    <div id="richiesta"><h2>Chiedi un preventivo</h2><form class="modulo" data-richiesta style="margin-top:1.75rem"><label>Nome e azienda<input name="nome" required autocomplete="organization" /></label><label>Telefono<input name="tel" type="tel" autocomplete="tel" /></label><label>Cosa vi serve<textarea name="testo" rows="6" required></textarea></label><button class="bot" type="submit">Apri il messaggio nella posta</button><p class="picc">{ANTEPRIMA ? 'In questa proposta il messaggio si apre senza destinatario.' : 'Il messaggio parte dalla vostra casella: potete allegare disegni e foto.'}</p></form></div>
+    <div><h2>Dove siamo</h2><p class="lead" style="margin:1.25rem 0">Via Italia, 63<br />10093 Collegno (TO)</p><a class="bot chiaro" href="https://www.google.com/maps/dir/?api=1&destination=C.M.+S.r.l.+Via+Italia+63+10093+Collegno+TO">Indicazioni stradali</a>
+      <h3 style="margin:2.5rem 0 1rem">Orari</h3><dl class="orari"><dt>Lunedì–venerdì</dt><dd>8–12 e 13–17</dd><dt>Sabato</dt><dd>8–12</dd><dt>Domenica</dt><dd>Chiuso</dd></dl>
+      <h3 style="margin:2.5rem 0 1rem">Ufficio tecnico</h3><p>Fattibilità e prodotti personalizzati: <a href="mailto:info@cmquadri.com">info@cmquadri.com</a></p></div>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Misura from '../components/Misura.astro'; import Foto from '../components/Foto.astro'; import Officina from '../components/Officina.astro'; import Certi from '../components/Certi.astro'; import Chiama from '../components/Chiama.astro';
+import { prodotti } from '../data/prodotti.mjs'; import { u } from '../lib';
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'C.M. S.r.l.', url: 'https://www.cmquadri.it', email: 'info@cmquadri.com', telephone: '+39 011 7395693', vatID: 'IT04143920017', address: { '@type': 'PostalAddress', streetAddress: 'Via Italia, 63', postalCode: '10093', addressLocality: 'Collegno', addressRegion: 'TO', addressCountry: 'IT' } };
+---
+<Base titolo="C.M. Quadri | Armadi e cassette per quadri elettrici, Torino" descr="C.M. S.r.l. produce a Collegno (Torino) cassette, armadi, cabine e rack per apparecchiature elettriche. Trovate la misura e chiedete il preventivo." ld={ld}>
+  <section class="eroe"><h1>Che armadio vi serve?</h1><p class="lead">Dateci le misure minime. Vi diciamo quale cassetta, armadio o cabina C.M. le contiene.</p><Misura /></section>
+  <section class="gamma"><div class="gamma-t"><h2>Dalla cassetta di 20 cm alla cabina di 2 metri.</h2><p class="lead">C.M. progetta e produce contenitori per l’automazione, la comunicazione e la distribuzione elettrica, da oltre trent’anni.</p></div><Foto n="gamma" sizes="100vw" alt="La gamma C.M.: rack nero, cabine, armadi, un leggio e cassette di varie misure" /></section>
+  <section class="sez"><h2 style="margin-bottom:clamp(2rem,4vw,3.5rem)">Le serie</h2><ul class="serie">{prodotti.map((p) => <li><a href={u(`/prodotti/${p.id}/`)}><span class="im"><Foto n={`${p.id}-0`} sizes="9rem" /></span><span class="num">{p.nome}</span><span class="cosa">{p.tipo}</span><span class="ip">{p.ip}</span></a></li>)}</ul></section>
+  <section class="officina scuro"><div class="capo"><h2>Entra un coil, esce un armadio.</h2><p class="lead">Punzonatura, laser, piega e saldatura si fanno a Collegno, su linee automatiche.</p></div><Officina /></section>
+  <section class="sez ral"><div class="meta"><Foto n="su-misura" sizes="(min-width:60rem) 40vw, 90vw" alt="Cassetta C.M. con forature su misura per pulsanti" /><div><h2>Forato come lo volete voi.</h2><p class="lead">Tutti gli articoli di serie si possono personalizzare: forature, colori, dimensioni. Mandate il disegno all’ufficio tecnico, che ne valuta la fattibilità.</p><a class="bot" href={u('/contatti/#richiesta')}>Manda la richiesta</a></div></div></section>
+  <section class="sez"><h2>Tre sistemi certificati.</h2><Certi /></section>
+  <Chiama />
+</Base>

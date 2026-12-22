@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import { prodotti, certificati, altriPdf } from '../data/prodotti.mjs'; import { doc, mb } from '../lib';
+const uni = [...new Map(prodotti.map((p) => [p.pdf, p])).values()];
+const nomi = { '2016_09_Armadi-300-350New.pdf': 'Serie 300 e 350', '2022_09_Armadi-Rack-SERIE19-CM-Quadri-aggiornato.pdf': 'Rack 19″' };
+const blocchi = [['Cataloghi e accessori', altriPdf.slice(0, 4)], ['Schede prodotto', uni.map((p) => [nomi[p.pdf] ?? p.nome, p.pdf])], ['Certificati e azienda', [...certificati.map((c) => [`${c.n}:${c.anno}`, c.pdf]), ...altriPdf.slice(4)]]];
+---
+<Base titolo="Documenti e cataloghi | C.M. Quadri" descr="Catalogo generale, schede prodotto, accessori e certificati C.M. da scaricare in PDF.">
+  <section class="apre"><h1>Documenti</h1><p class="lead">Catalogo, schede e certificati da scaricare.</p></section>
+  {blocchi.map(([t, v]) => <section class="sez" style="padding-block:clamp(2rem,4vw,3.5rem)"><h2 style="margin-bottom:1.5rem">{t}</h2><ul class="docs">{v.map(([n, f]) => <li><a href={doc(f)}><b>{n}</b><span>PDF, {mb(f)}</span></a></li>)}</ul></section>)}
+</Base>

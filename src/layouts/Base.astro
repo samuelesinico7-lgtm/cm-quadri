@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '../styles/sito.css';
+import { u, ANTEPRIMA, doc } from '../lib';
+import { prodotti, gruppi } from '../data/prodotti.mjs';
+import Marchio from '../components/Marchio.astro';
+const { titolo, descr, ld } = Astro.props; const qui = Astro.url.pathname;
+const voci = [['Prodotti', '/prodotti/'], ['Lavorazioni', '/lavorazioni/'], ['Azienda', '/azienda/'], ['Documenti', '/documentazione/'], ['Contatti', '/contatti/']];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{ANTEPRIMA ? `Proposta | ${titolo}` : titolo}</title>
+  <meta name="description" content={descr} /><meta name="theme-color" content="#cbd0cc" />
+  <link rel="icon" href={u('/icona.svg')} type="image/svg+xml" />
+  {ANTEPRIMA ? <meta name="robots" content="noindex,nofollow" /> : <>
+    <link rel="canonical" href={url} /><meta property="og:title" content={titolo} /><meta property="og:description" content={descr} /><meta property="og:type" content="website" /><meta property="og:url" content={url} /><meta property="og:image" content={new URL('/img/condivisione.jpg', Astro.site).href} /><meta property="og:locale" content="it_IT" /></>}
+  {ld && !ANTEPRIMA && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</head>
+<body data-base={u('')} data-email={ANTEPRIMA ? '' : 'commerciale@cmquadri.com'}>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testa">
+    <a class="logo" href={u('/')} aria-label="C.M. Quadri, pagina iniziale"><Marchio /><span>C.M. <b>Quadri</b></span></a>
+    <nav id="menu" class="menu" aria-label="Principale">
+      {voci.map(([n, h]) => <a href={u(h)} aria-current={qui === u(h) ? 'page' : qui.startsWith(u(h)) ? 'true' : undefined}>{n}</a>)}
+      <a class="tel" href="tel:+390117395693">011 739 5693</a>
+    </nav>
+    <button class="apri-lista" type="button" data-apri-lista aria-haspopup="dialog">Lista <span data-conta>0</span><span class="nv"> articoli</span></button>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </header>
+  <main id="contenuto"><slot /></main>
+  <footer class="piede">
+    <div class="piede-alto">
+      <Marchio classe="piede-marchio" />
+      <div><h2>C.M. S.r.l.</h2><p>Via Italia, 63<br />10093 Collegno (TO)<br />P. IVA 04143920017</p></div>
+      <div><h2>Contatti</h2><p><a href="tel:+390117395693">011 739 5693</a><br /><a href="mailto:info@cmquadri.com">info@cmquadri.com</a><br /><a href="mailto:commerciale@cmquadri.com">commerciale@cmquadri.com</a></p></div>
+      <div class="piede-serie"><h2>Prodotti</h2><ul>{gruppi.map((g) => prodotti.filter((p) => p.gruppo === g).map((p) => <li><a href={u(`/prodotti/${p.id}/`)}>{p.nome}</a></li>))}</ul></div>
+    </div>
+    <p class="note">La Società ha ricevuto benefici rientranti nel regime degli aiuti di Stato e nel regime de minimis, per i quali sussiste l’obbligo di pubblicazione nel Registro Nazionale degli aiuti di Stato di cui all’art. 52 della L. 234/2012.</p>
+    <p class="note">© C.M. S.r.l. · <a href={doc('2016_09_Informativa_privacy_sito_internet.pdf')}>Informativa privacy (PDF)</a> · Questo sito non usa cookie. La lista articoli resta sul vostro dispositivo.</p>
+  </footer>
+  <dialog class="lista" aria-labelledby="lista-t">
+    <form method="dialog"><h2 id="lista-t">La vostra lista</h2><button class="chiudi" aria-label="Chiudi la lista">Chiudi</button></form>
+    <p class="vuota" data-vuota>Ancora nessun articolo. Cercate una misura o apritene uno dal catalogo e aggiungetelo qui.</p>
+    <ul data-voci></ul>
+    <div class="lista-fine" data-fine hidden>
+      <a class="bot" data-invia href="mailto:">Chiedi il preventivo per e-mail</a>
+      <button type="button" class="bot chiaro" data-copia>Copia la lista</button>
+      <p class="picc">{ANTEPRIMA ? 'In questa proposta il messaggio si apre senza destinatario.' : 'Si apre la vostra posta con il messaggio già scritto.'}</p>
+    </div>
+  </dialog>
+  <div class="annuncio" role="status" aria-live="polite"></div>
+  {ANTEPRIMA && <p class="avviso">Proposta grafica, non è il sito ufficiale di C.M. S.r.l.</p>}
+  <script>import '../scripts/sito.js';</script>
+</body>
+</html>

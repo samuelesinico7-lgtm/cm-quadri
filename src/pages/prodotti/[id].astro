@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro'; import Foto from '../../components/Foto.astro'; import Chiama from '../../components/Chiama.astro'; import { prodotti } from '../../data/prodotti.mjs'; import { u, doc, mb } from '../../lib';
+export const getStaticPaths = () => prodotti.map((p, i) => ({ params: { id: p.id }, props: { p, i } }));
+const { p, i } = Astro.props; const n = prodotti.length, prima = prodotti[(i - 1 + n) % n], dopo = prodotti[(i + 1) % n];
+const mis = (r) => { const a = p.art.find((x) => r.some((c) => String(c).replace(' *', '') === x.art)); if (a) return [a.art, `${a.b}×${a.h}×${a.p} mm`]; const [c, d] = r; return [String(c).replace(' *', ''), String(d)]; };
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `C.M. ${p.nome}`, category: p.tipo, description: p.frase, brand: { '@type': 'Brand', name: 'C.M.' } };
+---
+<Base titolo={`${p.nome}, ${p.tipo.toLowerCase()} | C.M. Quadri`} descr={`${p.nome}: ${p.tipo.toLowerCase()}${p.ip ? ` ${p.ip}` : ''}. ${p.frase} Misure, disegno tecnico e scheda PDF.`} ld={ld}>
+  <section class="prod">
+    <p class="brici"><a href={u('/prodotti/')}>Prodotti</a> / {p.tipo}</p>
+    <div class="txt"><h1 class={p.nome.length > 10 ? 'lungo' : ''}>{p.nome}</h1><p class="lead">{p.frase}</p>
+      <dl class="dati">{p.ip && <div><dt>Protezione</dt><dd>{p.ip}</dd></div>}{p.ipNota && <div><dt>{p.ipNota.startsWith('IK') ? 'Resistenza agli urti' : p.ipNota.replace(/^IP\d+ /, '').replace(/^./, (c) => c.toUpperCase())}</dt><dd>{p.ipNota.match(/^I[PK]\d+/)[0]}</dd></div>}<div><dt>Misure di serie</dt><dd>{p.tabella.length}</dd></div></dl>
+      <div class="due"><a class="bot" href="#misure">Scegli la misura</a><a class="bot chiaro" href={doc(p.pdf)}>Scheda PDF, {mb(p.pdf)}</a></div></div>
+    <div class="vis"><div class="grande">{p.foto.map((_, k) => <div data-grande={k} hidden={k > 0} style="display:contents"><Foto n={`${p.id}-${k}`} subito={k === 0} sizes="(min-width:60rem) 45vw, 90vw" alt={`${p.nome}, ${p.tipo.toLowerCase()}${k ? `, vista ${k + 1}` : ''}`} /></div>)}</div>
+      {p.foto.length > 1 && <div class="min">{p.foto.map((_, k) => <button type="button" data-foto={k} aria-pressed={k === 0 ? 'true' : 'false'} aria-label={`Vista ${k + 1}`}><Foto n={`${p.id}-${k}`} sizes="4.5rem" /></button>)}</div>}</div>
+  </section>
+  <section class="sez colonne"><div><h2>Com’è fatta</h2><ul class="elenco">{p.specifiche.map((s) => <li>{s}</li>)}</ul></div>
+    <div><h2>Impiego</h2><p class="lead" style="margin-top:1.5rem">{p.uso}</p>{p.versioni && <><h3 style="margin-top:2.5rem">Versioni</h3><dl class="elenco">{p.versioni.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></>}</div></section>
+  <section class="sez" id="misure" style="padding-top:0"><h2>Misure e codici</h2><p class="picc" style="margin-top:.75rem">{p.colonne.includes('B') ? 'B larghezza, H altezza, P profondità, in millimetri.' : 'Dimensioni in millimetri.'} {p.nota}</p>
+    <div class="tab" tabindex="0" role="region" aria-label="Tabella delle misure"><table><thead><tr>{p.colonne.map((c) => <th scope="col">{c}</th>)}<th scope="col"><span class="nv">Lista</span></th></tr></thead><tbody>{p.tabella.map((r) => { const [a, m] = mis(r); return <tr>{r.map((c) => <td>{c}</td>)}<td><button class="agg" type="button" data-agg data-art={a} data-serie={p.nome} data-mis={m} aria-label={`Aggiungi ${a} alla lista`} style="margin-left:auto">+</button></td></tr>; })}</tbody></table></div></section>
+  {p.disegno && <section class="sez" style="padding-top:0"><h2>Disegno tecnico</h2><div class="disegno" tabindex="0" role="region" aria-label="Disegno tecnico"><Foto n={`${p.id}-disegno`} sizes="(min-width:60rem) 80vw, 34rem" alt={`Disegno quotato di ${p.nome}`} /></div></section>}
+  <nav class="vicini" aria-label="Altre serie"><a href={u(`/prodotti/${prima.id}/`)}>← {prima.nome}</a><a href={u(`/prodotti/${dopo.id}/`)}>{dopo.nome} →</a></nav>
+  <Chiama />
+</Base>

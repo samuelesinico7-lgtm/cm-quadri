@@ -1,0 +1,5 @@
+---
+import { img } from '../lib';
+const { n, alt = '', sizes = '100vw', subito = false, classe = '' } = Astro.props; const i = img(n);
+---
+<img class={classe} src={i.src} srcset={i.srcset} sizes={sizes} width={i.w} height={i.h} alt={alt} loading={subito ? 'eager' : 'lazy'} decoding="async" fetchpriority={subito ? 'high' : undefined} />

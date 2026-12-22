@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Certi from '../components/Certi.astro'; import Chiama from '../components/Chiama.astro'; import { doc } from '../lib';
+---
+<Base titolo="Azienda e certificazioni | C.M. Quadri" descr="C.M. S.r.l., Collegno (Torino): oltre trent’anni di carpenteria metallica per il settore elettrico, certificata ISO 9001, 14001 e 45001.">
+  <section class="apre"><h1>Carpentieri da oltre trent’anni.</h1><p class="lead">C.M. studia, produce e vende quadri, armadi e cabinet per il montaggio e la protezione delle apparecchiature elettriche.</p></section>
+  <div class="galleria">{[['12', 'Lo stabilimento visto dall’alto'], ['02', 'Linea automatica di punzonatura'], ['04', 'Casse in lamiera prima della verniciatura'], ['10', 'Cassette verniciate, impilate'], ['11', 'Il magazzino con le scatole C.M.']].map(([n, a]) => <Foto n={`officina-${n}`} alt={a} sizes="(min-width:60rem) 50vw, 100vw" />)}</div>
+  <section class="sez colonne"><div><h2>Di serie o a specifica</h2><p class="lead" style="margin-top:1.25rem">Lo studio, la progettazione, la produzione e la vendita stanno nella stessa azienda. Ogni fase della lavorazione viene controllata.</p></div>
+    <ul class="elenco" style="margin-top:0"><li><h3>Verniciatura</h3>Sgrassaggio, fosfatazione e polveri epossidiche RAL 7035 bucciato. Altri colori a richiesta.</li><li><h3>Imballo</h3>Cartone o film termoretraibile, secondo il prodotto.</li><li><h3>Consegna</h3>Magazzini sul territorio nazionale e trasporto con mezzi C.M.</li></ul></section>
+  <section class="sez ral"><h2>Certificazioni</h2><p class="lead" style="margin-top:1rem">Il sistema di qualità è certificato dal 2000.</p><Certi /><div class="coperte">{[['iso-9001', 'ISO 9001'], ['iso-14001', 'ISO 14001'], ['iso-45001', 'ISO 45001']].map(([n, a]) => <Foto n={n} alt={`Certificato ${a} di C.M. S.r.l.`} sizes="(min-width:60rem) 30vw, 90vw" />)}</div><p style="margin-top:1.5rem"><a href={doc('2016_09_Politica_aziendale_2018_05.pdf')}>Politica aziendale (PDF)</a></p></section>
+  <Chiama />
+</Base>

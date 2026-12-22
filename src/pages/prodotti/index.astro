@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Foto from '../../components/Foto.astro'; import Chiama from '../../components/Chiama.astro'; import { prodotti, gruppi } from '../../data/prodotti.mjs'; import { u } from '../../lib';
+---
+<Base titolo="Prodotti | C.M. Quadri" descr="Cassette, armadi monoblocco, leggii, cabine, serie modulari, poliestere e rack 19 pollici: il catalogo C.M. con misure, disegni e schede PDF.">
+  <section class="apre"><h1>Prodotti</h1><p class="lead">Quattordici linee in lamiera d’acciaio e poliestere, con misure, disegni e codici d’ordine.</p></section>
+  <section class="sez" style="padding-top:clamp(2rem,4vw,3.5rem)">
+    <fieldset class="scelta filtro" data-filtro><legend class="nv">Filtra per famiglia</legend>{['tutti', ...gruppi].map((g, i) => <label><input type="radio" name="g" value={g} checked={i === 0} /><span>{i ? g : 'Tutti'}</span></label>)}</fieldset>
+    <ul class="griglia">{prodotti.map((p) => <li class="scheda" data-gruppo={p.gruppo}><a href={u(`/prodotti/${p.id}/`)}><span class="im"><Foto n={`${p.id}-0`} sizes="(min-width:60rem) 24vw, 80vw" /></span><h2>{p.nome}</h2><p>{p.tipo}{p.ip && `, ${p.ip}`}</p></a></li>)}</ul>
+  </section><Chiama />
+</Base>

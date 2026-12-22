@@ -1,0 +1,1 @@
+{"name":"cm-quadri","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build"},"dependencies":{"astro":"7.5.3","sharp":"*","@fontsource-variable/archivo":"*"}}

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Officina from '../components/Officina.astro'; import Chiama from '../components/Chiama.astro';
+---
+<Base titolo="Lavorazioni e taglio laser | C.M. Quadri" descr="Taglio laser fino a 10 mm su ferro e 6 mm su inox, punzonatura, piegatura e saldatura robotizzata a Collegno, Torino.">
+  <section class="officina scuro"><div class="capo"><h1>Lavoriamo la lamiera anche per voi.</h1><p class="lead">Oltre ai prodotti a catalogo, C.M. esegue lavorazioni di carpenteria metallica di ogni genere.</p></div><Officina /></section>
+  <section class="sez colonne"><div><h2>Taglio laser</h2><p class="lead" style="margin-top:1.25rem">Nessun vincolo di forma e alta precisione.</p><dl class="dati" style="margin-top:2rem"><div><dt>Ferro</dt><dd>fino a 10 mm</dd></div><div><dt>Acciaio inox</dt><dd>fino a 6 mm</dd></div></dl></div>
+    <div><h2>Le macchine</h2><ul class="elenco"><li>Linea automatica di punzonatura e piegatura da coils, per quadri standard e a specifica.</li><li>Linea automatica Salvagnini, con software CAD CAM MetalNest per il nesting dei pezzi.</li><li>Pressopiegatrici a controllo numerico.</li><li>Robot per la saldatura di tutte le carpenterie dei quadri.</li><li>Impianto di taglio laser Trumpf.</li></ul></div></section>
+  <section class="sez ral"><div class="meta"><Foto n="officina-07" classe="piena" sizes="(min-width:60rem) 45vw, 90vw" alt="Profili in lamiera punzonati" /><div><h2>Partiamo dal vostro disegno.</h2><p class="lead">L’ufficio tecnico prepara preventivi e studi di fattibilità per i prodotti a specifica.</p><a class="bot" href="mailto:info@cmquadri.com?subject=Lavorazione%20a%20disegno">Scrivi all’ufficio tecnico</a></div></div></section>
+  <Chiama />
+</Base>

@@ -1,0 +1,4 @@
+---
+import { certificati } from '../data/prodotti.mjs'; import { doc } from '../lib';
+---
+<ul class="certi">{certificati.map((c) => <li><p class="num">{c.n}</p><p>{c.cosa}, edizione {c.anno}<br />{c.ente}, n. {c.num}</p><p>Dal {c.dal}<br />Valido fino al {c.al}</p><a href={doc(c.pdf)}>Certificato (PDF)</a></li>)}</ul>

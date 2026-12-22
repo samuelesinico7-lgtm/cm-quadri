@@ -1,0 +1,6 @@
+---
+import { officina } from '../data/prodotti.mjs'; import Foto from './Foto.astro';
+---
+<ol class="passi" tabindex="0" aria-label="Le fasi di lavorazione, scorrere in orizzontale" style="list-style:none;margin:0">
+  {officina.map(([n, t, d]) => <li><Foto n={`officina-${n}`} sizes="(min-width:52rem) 44rem, 84vw" /><h3>{t}</h3><p>{d}</p></li>)}
+</ol>
